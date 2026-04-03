@@ -1,26 +1,25 @@
 @import "tailwindcss";
+@config "../../tailwind.config.js";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .container-full {
+    @apply max-w-[1440px] w-full mx-auto;
   }
-}
+  .link {
+    @apply hover:text-primary px-2 py-1 hover:bg-gray-100 rounded-md transition duration-200 font-medium;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .primary-link {
+    @apply bg-primary text-sm text-white px-3 py-1.5  rounded-3xl hover:bg-blue-700 transition duration-200;
+  }
+  .container-content {
+    @apply max-w-[1120px] w-full mx-auto;
+  }
+
+  .client {
+    @apply w-48 bg-bg rounded-xl md:rounded-4xl p-4 md:p-10 flex flex-col items-center gap-4;
+  }
+  .badge {
+    @apply text-[10px] bg-primary px-4 p-1 lg:py-1.5 rounded-4xl text-white;
+  }
 }
